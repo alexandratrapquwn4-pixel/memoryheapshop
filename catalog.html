@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — MemoryHeapShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-main">Memory</span>
+        <span class="logo-accent">Heap</span>
+        <span class="logo-shop">Shop</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="mystery.html">Mystery Box</a>
+    </nav>
+
+    <div class="header-icons">
+        <button class="music-button" id="music-btn" onclick="toggleMusic()" title="Включить музыку">🎵</button>
+        <button class="music-button" onclick="nextTrack()" title="Следующий трек">⏭️</button>
+        <button class="like-header" onclick="location.href='account.html'">♡</button>
+        <a href="cart.html" class="cart-link">🛒</a>
+    </div>
+</header>
+
+<main class="catalog-page">
+    <section class="catalog-header">
+        <p class="small-title">MEMORYHEAPSHOP</p>
+        <h1>Catalog</h1>
+        <p>
+            Винтажные вещи, архивные модели
+            и редкие предметы известных брендов.
+        </p>
+    </section>
+
+    <section class="filters">
+        <button class="filter-button active" data-category="all">Все</button>
+        <button class="filter-button" data-category="y2k">Y2K</button>
+        <button class="filter-button" data-category="vintage">Vintage</button>
+        <button class="filter-button" data-category="archive">Archive</button>
+        <button class="filter-button" data-category="model-off-duty">Model Off Duty</button>
+    </section>
+
+    <section class="products" id="products-container"></section>
+</main>
+
+<footer>
+    <p>© 2026 MemoryHeapShop</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+
+<!-- 🎵 ПЛЕЙЛИСТ -->
+<audio id="bg-music" loop>
+    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>

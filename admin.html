@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — MemoryHeapShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="noise-bg"></div>
+
+<div class="admin-layout">
+    <!-- Сайдбар слева -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">MemoryHeapShop</div>
+        <nav class="admin-nav">
+            <button class="active" onclick="showTab('orders')">📦 Заказы</button>
+            <button onclick="showTab('users')">👥 Пользователи</button>
+            <button onclick="window.location.href='index.html'">🏠 На главную</button>
+        </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2>Заказы</h2>
+            <div class="admin-profile">admin <a href="index.html">Выйти</a></div>
+        </header>
+
+        <!-- Таблица заказов -->
+        <section id="orders-tab" class="admin-section">
+            <div class="admin-filters">
+                <button class="filter-btn active">Все (0)</button>
+                <button class="filter-btn">Новые (0)</button>
+                <button class="filter-btn">Выполненные (0)</button>
+            </div>
+            <table class="admin-table" id="orders-table">
+                <thead>
+                    <tr>
+                        <th>№ Заказа</th>
+                        <th>Покупатель</th>
+                        <th>Товары</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Сюда JS будет вставлять заказы -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Таблица пользователей -->
+        <section id="users-tab" class="admin-section" style="display: none;">
+            <table class="admin-table" id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Email</th>
+                        <th>Дата регистрации</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Сюда JS будет вставлять пользователей -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

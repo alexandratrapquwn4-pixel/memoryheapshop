@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — MemoryHeapShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="noise-bg"></div>
+
+<header>
+    <div class="logo">
+        <span class="logo-main">Memory</span>
+        <span class="logo-accent">Heap</span>
+        <span class="logo-shop">Shop</span>
+    </div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="mystery.html">Mystery Box</a>
+    </nav>
+    <div class="header-icons">
+        <button class="music-button" id="music-btn" onclick="toggleMusic()" title="Включить музыку">🎵</button>
+        <button class="music-button" onclick="nextTrack()" title="Следующий трек">⏭️</button>
+        <button class="like-header" onclick="location.href='account.html'">♡</button>
+        <a href="cart.html" class="cart-link">🛒</a>
+    </div>
+</header>
+
+<div class="vintage-marquee">
+    <div class="marquee-content">
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+    </div>
+</div>
+
+<main class="auth-page">
+    <div class="auth-box">
+        <h1>Welcome back</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="main-button">Войти</button>
+        </form>
+        
+        <a href="register.html" class="auth-link">Нет аккаунта? Зарегистрироваться</a>
+        
+        <!-- Кнопка входа для администратора -->
+        <div style="margin-top: 30px; border-top: 1px solid rgba(209, 122, 128, 0.2); padding-top: 20px; text-align: center;">
+            <button class="admin-login-btn" onclick="promptAdminLogin()">Войти как администратор</button>
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<audio id="bg-music" loop>
+    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Скрипт для входа админа -->
+<script>
+function promptAdminLogin() {
+    const code = prompt("Введите код администратора:");
+    if (code === "1738") {
+        // Показываем красивое приветствие
+        const modal = document.createElement("div");
+        modal.className = "admin-welcome-modal";
+        modal.innerHTML = `
+            <div class="admin-welcome-content">
+                <h2>Здравствуйте, Александра!</h2>
+                <p>Добро пожаловать в панель управления.</p>
+                <button onclick="window.location.href='admin.html'" class="main-button">Перейти в админ-панель</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    } else if (code !== null) {
+        alert("Неверный код доступа.");
+    }
+}
+</script>
+
+</body>
+</html>

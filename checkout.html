@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа — MemoryHeapShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="noise-bg"></div>
+
+<header>
+    <div class="logo">
+        <span class="logo-main">Memory</span>
+        <span class="logo-accent">Heap</span>
+        <span class="logo-shop">Shop</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="mystery.html">Mystery Box</a>
+    </nav>
+
+    <div class="header-icons">
+        <button class="music-button" id="music-btn" onclick="toggleMusic()" title="Включить музыку">🎵</button>
+        <button class="music-button" onclick="nextTrack()" title="Следующий трек">⏭️</button>
+        <button class="like-header" onclick="location.href='account.html'">♡</button>
+        <a href="cart.html" class="cart-link">🛒</a>
+    </div>
+</header>
+
+<div class="vintage-marquee">
+    <div class="marquee-content">
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+    </div>
+</div>
+
+<main class="checkout-page">
+    <h1>Оформление заказа</h1>
+
+    <div class="checkout-box">
+        <h2>Доставка</h2>
+        <div class="form-group">
+            <label>Имя получателя</label>
+            <input type="text" id="checkout-name" required>
+        </div>
+        <div class="form-group">
+            <label>Адрес доставки</label>
+            <input type="text" id="checkout-address" required>
+        </div>
+        <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" id="checkout-phone" required>
+        </div>
+    </div>
+
+    <div class="checkout-box">
+        <h2>Оплата</h2>
+        <div class="form-group">
+            <label>Номер карты</label>
+            <input type="text" id="checkout-card" required>
+        </div>
+        <div class="form-group">
+            <label>Срок действия</label>
+            <input type="text" id="checkout-expiry" placeholder="MM/YY" required>
+        </div>
+        <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="checkout-cvv" required>
+        </div>
+    </div>
+
+    <div class="checkout-box">
+        <h2>Итого: <span id="checkout-total">0</span> ₽</h2>
+        <button class="main-button" id="submit-btn" onclick="placeOrder()">Подтвердить заказ</button>
+    </div>
+
+    <div class="success-message" id="success-message">
+        <h1>Заказ оформлен!</h1>
+        <p>Спасибо за покупку. Мы свяжемся с вами в ближайшее время.</p>
+        <button class="main-button" onclick="location.href='index.html'">Вернуться на главную</button>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 MemoryHeapShop</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    cart.forEach(function (product) {
+        let fullProduct = product;
+        if (product.id) {
+            fullProduct = products.find(item => item.id === product.id) || product;
+        }
+        total += fullProduct.price * product.quantity;
+    });
+
+    document.getElementById("checkout-total").textContent = total.toLocaleString('ru-RU');
+});
+
+function placeOrder() {
+    const name = document.getElementById("checkout-name").value;
+    const address = document.getElementById("checkout-address").value;
+    const phone = document.getElementById("checkout-phone").value;
+    const card = document.getElementById("checkout-card").value;
+
+    if (!name || !address || !phone || !card) {
+        alert("Пожалуйста, заполните все поля.");
+        return;
+    }
+
+    const submitBtn = document.getElementById("submit-btn");
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Обработка...";
+    }
+
+    const savedUser = JSON.parse(localStorage.getItem("user"));
+    const userEmail = savedUser ? savedUser.email : "Гость";
+    
+    // Генерируем номер заказа
+    const orderNumber = Math.floor(10000 + Math.random() * 90000);
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    cart.forEach(function (product) {
+        let fullProduct = product;
+        if (product.id) {
+            fullProduct = products.find(item => item.id === product.id) || product;
+        }
+        total += fullProduct.price * product.quantity;
+    });
+
+    // --- СОХРАНЕНИЕ В СПИСОК ДЛЯ АДМИНКИ ---
+    let allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+    allOrders.push({
+        id: orderNumber,
+        name: name,
+        email: userEmail,
+        items: cart.length,
+        total: total,
+        status: "Новый",
+        date: new Date().toLocaleDateString('ru-RU')
+    });
+    localStorage.setItem("orders", JSON.stringify(allOrders));
+    // ---------------------------------------
+
+    // --- ОТПРАВКА ПИСЬМА ЧЕРЕЗ WEB3FORMS ---
+    const formData = {
+        access_key: "a5c5d294-1c10-4a08-b28f-c20983daf67e",
+        subject: `Новый заказ №${orderNumber} на MemoryHeapShop`,
+        from_name: "MemoryHeapShop",
+        Номер_заказа: orderNumber,
+        Имя_покупателя: name,
+        Email_покупателя: userEmail,
+        Адрес: address,
+        Телефон: phone,
+        Сумма: total.toLocaleString('ru-RU') + " ₽"
+    };
+
+    fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+        },
+        body: JSON.stringify(formData)
+    }).then(function() {
+        // Очищаем корзину и показываем успех
+        localStorage.setItem("lastOrder", `Заказ №${orderNumber} на сумму ${total.toLocaleString('ru-RU')} ₽ для ${name}`);
+        localStorage.removeItem("cart");
+
+        const checkoutBox = document.querySelector(".checkout-box");
+        if (checkoutBox) checkoutBox.style.display = "none";
+        
+        const successMessage = document.getElementById("success-message");
+        if (successMessage) successMessage.style.display = "block";
+        
+        alert(`Ваш заказ №${orderNumber} создан! Ожидайте отправки.`);
+    }).catch(function(error) {
+        alert("Ошибка при оформлении заказа. Проверьте интернет.");
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Подтвердить заказ";
+        }
+    });
+}
+</script>
+
+<!-- 🎵 ПЛЕЙЛИСТ -->
+<audio id="bg-music" loop>
+    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>

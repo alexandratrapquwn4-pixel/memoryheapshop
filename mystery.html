@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Box — MemoryHeapShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-main">Memory</span>
+        <span class="logo-accent">Heap</span>
+        <span class="logo-shop">Shop</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="mystery.html">Mystery Box</a>
+    </nav>
+
+    <div class="header-icons">
+        <button class="music-button" id="music-btn" onclick="toggleMusic()" title="Включить музыку">🎵</button>
+        <button class="music-button" onclick="nextTrack()" title="Следующий трек">⏭️</button>
+        <button class="like-header" onclick="location.href='account.html'">♡</button>
+        <a href="cart.html" class="cart-link">🛒</a>
+    </div>
+</header>
+
+<main class="mystery-page">
+    <div class="mystery-header">
+        <p class="small-title">UNEXPECTED. UNIQUE. YOURS.</p>
+        <h1>Mystery Box</h1>
+        <p>
+            Получи случайную подборку винтажных вещей
+            в выбранном тобой стиле. Каждая коробка —
+            это уникальный набор из 3-5 предметов,
+            подобранных вручную.
+        </p>
+    </div>
+
+    <section class="mystery-boxes">
+        <div class="mystery-card">
+            <div class="mystery-card-image y2k-image">
+                <span>🦋</span>
+                <img src="images/mystery-y2k.jpg" alt="Y2K Box">
+            </div>
+            <div class="mystery-card-content">
+                <h2>Y2K Box</h2>
+                <p>Винтажные вещи в стиле 2000-х: джинсы, топы, сумки и аксессуары с характерными принтами и фурнитурой.</p>
+                <div class="mystery-bottom">
+                    <span class="mystery-price">9 490 ₽</span>
+                    <button class="main-button mystery-add" 
+                            data-name="Y2K Box" 
+                            data-price="9490"
+                            data-image="images/mystery-y2k.jpg">
+                        Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mystery-card">
+            <div class="mystery-card-image vintage-image">
+                <span>🕰️</span>
+                <img src="images/mystery-vintage.jpg" alt="Vintage Box">
+            </div>
+            <div class="mystery-card-content">
+                <h2>Vintage Box</h2>
+                <p>Классические винтажные вещи с историей: джинсы, куртки, платья и аксессуары 90-х.</p>
+                <div class="mystery-bottom">
+                    <span class="mystery-price">8 490 ₽</span>
+                    <button class="main-button mystery-add" 
+                            data-name="Vintage Box" 
+                            data-price="8490"
+                            data-image="images/mystery-vintage.jpg">
+                        Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mystery-card">
+            <div class="mystery-card-image archive-image">
+                <span>📦</span>
+                <img src="images/mystery-archive.jpg" alt="Archive Box">
+            </div>
+            <div class="mystery-card-content">
+                <h2>Archive Box</h2>
+                <p>Редкие архивные модели известных брендов: Gucci, Chanel, Balenciaga и другие.</p>
+                <div class="mystery-bottom">
+                    <span class="mystery-price">12 990 ₽</span>
+                    <button class="main-button mystery-add" 
+                            data-name="Archive Box" 
+                            data-price="12990"
+                            data-image="images/mystery-archive.jpg">
+                        Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mystery-card">
+            <div class="mystery-card-image model-image">
+                <span>👟</span>
+                <img src="images/mystery-model.jpg" alt="Model Off Duty Box">
+            </div>
+            <div class="mystery-card-content">
+                <h2>Model Off Duty Box</h2>
+                <p>Повседневные вещи в стиле Model Off Duty: базовые топы, джинсы, худи и аксессуары.</p>
+                <div class="mystery-bottom">
+                    <span class="mystery-price">10 490 ₽</span>
+                    <button class="main-button mystery-add" 
+                            data-name="Model Off Duty Box" 
+                            data-price="10490"
+                            data-image="images/mystery-model.jpg">
+                        Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mystery-info">
+        <h2>Как это работает?</h2>
+        <p>
+            1. Выбери стиль Mystery Box.<br>
+            2. Добавь его в корзину.<br>
+            3. Оформи заказ.<br>
+            4. Получи уникальную подборку вещей,
+            подобранных специально для тебя!
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 MemoryHeapShop</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="mystery.js"></script>
+
+<!-- 🎵 ПЛЕЙЛИСТ -->
+<audio id="bg-music" loop>
+    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
