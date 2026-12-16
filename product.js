@@ -27,6 +27,19 @@ if (!product) {
                 <span>${product.category}</span>
             </div>
 
+            ${product.measurements ? `
+                <div class="measurements">
+                    <p class="measurements-title">Замеры</p>
+                    ${Object.entries(product.measurements).map(([name, value]) => `
+                        <div class="measure-row">
+                            <span>${name}</span>
+                            <span>${value}</span>
+                        </div>
+                    `).join('')}
+                    <p class="measurements-note">Замеры сняты с вещи в расправленном виде. Сравни с похожей вещью из своего гардероба.</p>
+                </div>
+            ` : ''}
+
             <button class="main-button" onclick="addProductToCart(${product.id})">
                 Добавить в корзину
             </button>

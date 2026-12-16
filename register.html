@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Регистрация — MemoryHeapShop</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 </head>
-
 <body>
+
+<div class="noise-bg"></div>
 
 <header>
     <div class="logo">
@@ -17,14 +17,12 @@
         <span class="logo-accent">Heap</span>
         <span class="logo-shop">Shop</span>
     </div>
-
     <nav>
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
         <a href="mystery.html">Mystery Box</a>
     </nav>
-
     <div class="header-icons">
         <button class="music-button" id="music-btn" onclick="toggleMusic()" title="Включить музыку">🎵</button>
         <button class="music-button" onclick="nextTrack()" title="Следующий трек">⏭️</button>
@@ -33,37 +31,119 @@
     </div>
 </header>
 
-<main class="auth-page">
-    <div class="auth-box">
-        <h1>Create account</h1>
+<div class="vintage-marquee">
+    <div class="marquee-content">
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+        <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
+    </div>
+</div>
 
+<main class="auth-page">
+    <div class="auth-box" id="register-box">
+        <h1>Create account</h1>
         <form id="register-form">
             <div class="form-group">
                 <label>Имя</label>
                 <input type="text" id="register-name" required>
             </div>
-
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" id="register-email" required>
             </div>
-
             <div class="form-group">
                 <label>Пароль</label>
                 <input type="password" id="register-password" required>
             </div>
-
-            <button class="main-button" type="submit">Создать аккаунт</button>
+            <button class="main-button" type="submit">Получить код на почту</button>
         </form>
-
         <a href="login.html" class="auth-link">Уже есть аккаунт? Войти</a>
+    </div>
+
+    <!-- Форма для ввода кода -->
+    <div class="auth-box" id="otp-box" style="display: none;">
+        <h1>Введите код</h1>
+        <p style="margin-bottom: 20px; color: #6b4e50;">Мы отправили 6-значный код на вашу почту.</p>
+        <form id="otp-form">
+            <div class="form-group">
+                <label>Код из письма</label>
+                <input type="text" id="otp-code" required placeholder="123456">
+            </div>
+            <button class="main-button" type="submit">Подтвердить</button>
+        </form>
     </div>
 </main>
 
 <script src="script.js"></script>
-<script src="auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- 🎵 ПЛЕЙЛИСТ -->
+<script>
+const db = supabase.createClient('https://mklwxiamfuszwnwzkfdb.supabase.co', 'sb_publishable_6JREzdnOZBnX22FBjgn74A_eP8lMnZ5');
+
+let currentUser = { name: "", email: "", password: "" };
+
+// Отправка кода
+document.getElementById("register-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    currentUser.name = document.getElementById("register-name").value;
+    currentUser.email = document.getElementById("register-email").value;
+    currentUser.password = document.getElementById("register-password").value;
+
+    // Отправляем запрос в Supabase для генерации OTP кода
+    const { data, error } = await db.auth.signUp({
+        email: currentUser.email,
+        password: currentUser.password,
+        options: {
+            data: { name: currentUser.name }
+        }
+    });
+
+    if (error) {
+        alert("Ошибка: " + error.message);
+        return;
+    }
+
+    // Показываем окно ввода кода
+    document.getElementById("register-box").style.display = "none";
+    document.getElementById("otp-box").style.display = "block";
+    alert("Код отправлен! Проверьте почту (и папку Спам).");
+});
+
+// Проверка кода
+document.getElementById("otp-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const code = document.getElementById("otp-code").value;
+
+    // Проверяем код
+    const { data, error } = await db.auth.verifyOtp({
+        email: currentUser.email,
+        token: code,
+        type: 'signup'
+    });
+
+    if (error) {
+        alert("Неверный код: " + error.message);
+        return;
+    }
+
+    // Если код верный, сохраняем в базу users
+    const { error: dbError } = await db.from('users').insert([
+        { name: currentUser.name, email: currentUser.email, password: currentUser.password }
+    ]);
+
+    if (dbError) {
+        alert("Ошибка базы данных: " + dbError.message);
+        return;
+    }
+
+    localStorage.setItem("user", JSON.stringify(currentUser));
+    localStorage.setItem("loggedIn", "true");
+
+    alert("Аккаунт успешно подтвержден!");
+    window.location.href = "account.html";
+});
+</script>
+
 <audio id="bg-music" loop>
     <source id="music-source" src="music/background.mp3" type="audio/mpeg">
 </audio>

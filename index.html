@@ -10,7 +10,6 @@
 
 <body>
 
-<!-- Слой с винтажным шумом (текстура пленки) -->
 <div class="noise-bg"></div>
 
 <header>
@@ -35,7 +34,6 @@
     </div>
 </header>
 
-<!-- ВИНТАЖНАЯ БЕГУЩАЯ СТРОКА -->
 <div class="vintage-marquee">
     <div class="marquee-content">
         <span>✦ VINTAGE ARCHIVE ✦ Y2K STYLE ✦ MEMORY HEAP SHOP ✦ RARE FINDS ✦ SECOND HAND ✦</span>
@@ -65,21 +63,18 @@
                     <p>Стиль 2000-х</p>
                 </div>
             </a>
-
             <a href="catalog.html?category=vintage" class="category-card" style="background-image: url('images/category-vintage.jpg');">
                 <div class="category-overlay">
                     <h3>Vintage</h3>
                     <p>Вещи с историей</p>
                 </div>
             </a>
-
             <a href="catalog.html?category=archive" class="category-card" style="background-image: url('images/category-archive.jpg');">
                 <div class="category-overlay">
                     <h3>Archive</h3>
                     <p>Редкие модели</p>
                 </div>
             </a>
-
             <a href="catalog.html?category=model-off-duty" class="category-card" style="background-image: url('images/category-model.jpg');">
                 <div class="category-overlay">
                     <h3>Model Off Duty</h3>
@@ -89,20 +84,14 @@
         </div>
     </section>
 
-    <!-- 🌸 ГАДАЛКА -->
     <section class="fortune-section">
         <div class="fortune-container">
             <p class="small-title">НЕ ЗНАЕШЬ, ЧТО ВЫБРАТЬ?</p>
             <h2>Погадай на стиль</h2>
-            <p class="fortune-description">
-                Нажми на цветочек — и узнай, какой стиль подойдёт тебе сегодня!
-            </p>
-
+            <p class="fortune-description">Нажми на цветочек — и узнай, какой стиль подойдёт тебе сегодня!</p>
             <button class="flower-button" onclick="tellFortune()" title="Нажми на меня!">🌸</button>
-
             <p class="fortune-hint">нажми на цветочек ✨</p>
         </div>
-
         <div class="fortune-result" id="fortune-result"></div>
     </section>
 
@@ -110,10 +99,7 @@
         <div>
             <p class="small-title">UNEXPECTED. UNIQUE. YOURS.</p>
             <h2>Mystery Box</h2>
-            <p>
-                Получи случайную подборку винтажных вещей
-                в выбранном тобой стиле.
-            </p>
+            <p>Получи случайную подборку винтажных вещей в выбранном тобой стиле.</p>
             <a href="mystery.html" class="main-button">Узнать больше</a>
         </div>
     </section>
@@ -123,9 +109,20 @@
     <p>© 2026 MemoryHeapShop</p>
 </footer>
 
+<!-- Сначала загружаем твои основные скрипты -->
 <script src="script.js"></script>
 
-<!-- 🎵 ПЛЕЙЛИСТ -->
+<!-- Затем подключаем Supabase (один раз!) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Используем имя db, чтобы избежать любых конфликтов с библиотекой
+  const db = supabase.createClient(
+    'https://mklwxiamfuszwnwzkfdb.supabase.co', 
+    'sb_publishable_6JREzdnOZBnX22FBjgn74A_eP8lMnZ5'
+  );
+</script>
+
+<!-- Плеер -->
 <audio id="bg-music" loop>
     <source id="music-source" src="music/background.mp3" type="audio/mpeg">
 </audio>

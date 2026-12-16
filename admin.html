@@ -12,7 +12,6 @@
 <div class="noise-bg"></div>
 
 <div class="admin-layout">
-    <!-- Сайдбар слева -->
     <aside class="admin-sidebar">
         <div class="admin-logo">MemoryHeapShop</div>
         <nav class="admin-nav">
@@ -22,19 +21,17 @@
         </nav>
     </aside>
 
-    <!-- Основной контент -->
     <main class="admin-main">
         <header class="admin-header">
             <h2>Заказы</h2>
             <div class="admin-profile">admin <a href="index.html">Выйти</a></div>
         </header>
 
-        <!-- Таблица заказов -->
         <section id="orders-tab" class="admin-section">
             <div class="admin-filters">
-                <button class="filter-btn active">Все (0)</button>
-                <button class="filter-btn">Новые (0)</button>
-                <button class="filter-btn">Выполненные (0)</button>
+                <button class="filter-btn active">Все</button>
+                <button class="filter-btn">Новые</button>
+                <button class="filter-btn">Выполненные</button>
             </div>
             <table class="admin-table" id="orders-table">
                 <thead>
@@ -53,7 +50,6 @@
             </table>
         </section>
 
-        <!-- Таблица пользователей -->
         <section id="users-tab" class="admin-section" style="display: none;">
             <table class="admin-table" id="users-table">
                 <thead>
@@ -73,6 +69,11 @@
 </div>
 
 <script src="script.js"></script>
+
+<!-- Подключение Supabase (ТОЛЬКО БИБЛИОТЕКА) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- admin.js сам создаст переменную db и подключится к базе -->
 <script src="admin.js"></script>
 
 </body>

@@ -41,7 +41,7 @@
 <main class="auth-page">
     <div class="auth-box">
         <h1>Welcome back</h1>
-        <form id="login-form">
+        <form id="login-form" onsubmit="handleLogin(event)">
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" id="login-email" required>
@@ -55,7 +55,6 @@
         
         <a href="register.html" class="auth-link">Нет аккаунта? Зарегистрироваться</a>
         
-        <!-- Кнопка входа для администратора -->
         <div style="margin-top: 30px; border-top: 1px solid rgba(209, 122, 128, 0.2); padding-top: 20px; text-align: center;">
             <button class="admin-login-btn" onclick="promptAdminLogin()">Войти как администратор</button>
         </div>
@@ -63,18 +62,50 @@
 </main>
 
 <script src="script.js"></script>
-<script src="auth.js"></script>
 
-<audio id="bg-music" loop>
-    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
-</audio>
+<!-- Подключение Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Скрипт для входа админа -->
 <script>
+const db = supabase.createClient('https://mklwxiamfuszwnwzkfdb.supabase.co', 'sb_publishable_6JREzdnOZBnX22FBjgn74A_eP8lMnZ5');
+
+async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+
+    try {
+        const { data: users, error } = await db
+            .from('users')
+            .select('*')
+            .eq('email', email)
+            .eq('password', password);
+
+        if (error) {
+            alert("Ошибка сервера: " + error.message);
+            return;
+        }
+
+        if (users.length === 0) {
+            alert("Неверный email или пароль.");
+            return;
+        }
+
+        localStorage.setItem("user", JSON.stringify(users[0]));
+        localStorage.setItem("loggedIn", "true");
+        
+        alert("Вы успешно вошли!");
+        window.location.href = "account.html";
+
+    } catch (err) {
+        alert("Ошибка: " + err.message);
+    }
+}
+
 function promptAdminLogin() {
     const code = prompt("Введите код администратора:");
     if (code === "1738") {
-        // Показываем красивое приветствие
         const modal = document.createElement("div");
         modal.className = "admin-welcome-modal";
         modal.innerHTML = `
@@ -90,6 +121,10 @@ function promptAdminLogin() {
     }
 }
 </script>
+
+<audio id="bg-music" loop>
+    <source id="music-source" src="music/background.mp3" type="audio/mpeg">
+</audio>
 
 </body>
 </html>

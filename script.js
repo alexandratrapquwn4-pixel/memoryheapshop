@@ -245,3 +245,31 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+/* ===== БЛЁСТКИ ЗА КУРСОРОМ ===== */
+(function () {
+    // на телефонах и при «уменьшить движение» блёсток нет
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const COLORS = ['#d17a80', '#e8b4b8', '#f5d0a9', '#c05c63', '#ffffff'];
+    const SYMBOLS = ['✦', '✧', '♥', '✶'];
+    let last = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        const now = Date.now();
+        if (now - last < 35) return; // чтобы блёсток было не слишком много
+        last = now;
+
+        const s = document.createElement('span');
+        s.className = 'sparkle';
+        s.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+        s.style.left = e.clientX + 'px';
+        s.style.top = e.clientY + 'px';
+        s.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        s.style.fontSize = (10 + Math.random() * 10) + 'px';
+        s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 900);
+    });
+})();
